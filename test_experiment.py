@@ -22,3 +22,9 @@ class Checks(unittest.TestCase):
             e.match(a, b, 0.5)[0],
             e.match(a, {k: v[::-1] for k, v in b.items()}, 0.5)[0],
         )
+
+    def test_identical_evidence(self):
+        _links, scores = e.match(
+            {"z": ["1", "2"]}, {"a": ["1", "2"], "b": ["2", "1"]}, 0
+        )
+        self.assertEqual(scores[0, 0], scores[0, 1])

@@ -14,7 +14,7 @@ main{padding:30px 0;display:grid;grid-template-columns:260px minmax(0,1fr);gap:3
 form{align-self:start;border-top:3px solid var(--accent);padding:17px;background:white}
 label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}
 input,select,textarea,button{display:block;width:100%;padding:9px;background:white;color:var(--ink);font:15px Consolas,monospace;border:1px solid #91a5a9;border-radius:3px;margin-top:5px}
-textarea{height:136px;white-space:pre;font-size:13px}
+textarea{height:136px;white-space:pre;font-size:13px;resize:vertical}
 button{cursor:pointer;color:white;background:var(--accent);border:0;font:600 15px "Segoe UI";padding:12px}
 button:hover{filter:brightness(.86)}
 button:disabled{opacity:.55}
@@ -56,16 +56,22 @@ function table(head,rows){
  const row=(a,t)=>"<tr>"+a.map(v=>"<"+t+">"+esc(v)+"</"+t+">").join("")+"</tr>"
  return '<div class="scroll"><table><thead>'+row(head,"th")+'</thead><tbody>'+rows.map(a=>row(a,"td")).join("")+"</tbody></table></div>"
 }
+function gap(v){
+ const sorted=v.filter(x=>x>=0).sort((a,b)=>b-a)
+ if(sorted.length<2)return "—"
+ const diff=sorted[0]-sorted[1]
+ return (diff<.10?"Review · ":"")+pct(diff)
+}
 function render(r,a){
-return '<h2>Proposed links</h2>'+table(["Source","Target","Assigned score"],r.rows.map(([h,g,...v])=>[h,g??"Review",g===null?"—":pct(v[r.targets.indexOf(g)])]))+
-'<h2>All candidate scores</h2><p>Close alternatives deserve review even when one clears the threshold.</p>'+table(["Source",...r.targets],r.rows.map(([h,g,...v])=>[h,...v.map(x=>x<0?"Empty":pct(x))]))
+return '<h2>Proposed links</h2>'+table(["Source","Target","Assigned score","Top-two gap"],r.rows.map(([h,g,...v])=>[h,g??"Review",g===null?"—":pct(v[r.targets.indexOf(g)]),gap(v)]))+
+'<h2>All candidate scores</h2><p>Try duplicating a target column under another name. A small top-two gap flags an ambiguous choice.</p>'+table(["Source",...r.targets],r.rows.map(([h,g,...v])=>[h,...v.map(x=>x<0?"Empty":pct(x))]))
 }
 async function update(event){
  event?.preventDefault()
  const a={}
  for(const el of form.elements)if(el.name)a[el.name]=el.type==="number"||el.dataset.int?Number(el.value):el.value
- const button=form.querySelector("button")
- button.disabled=true
+
+ for(const field of form.elements)field.disabled=true
  msg.textContent="Running…"
  out.replaceChildren()
  try{
@@ -75,7 +81,7 @@ async function update(event){
   out.innerHTML=render(result,a)
   msg.textContent=""
  }catch(error){msg.textContent=error.message}
- finally{button.disabled=false}
+ finally{for(const field of form.elements)field.disabled=false}
 }
 form.onsubmit=update
 form.oninput=()=>{out.replaceChildren();msg.textContent="Run again to apply changes."}
