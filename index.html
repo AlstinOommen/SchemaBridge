@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SchemaBridge · Schema alignment</title>
+<link rel="icon" href="data:,"><title>SchemaBridge · Column mapper</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#212825;--quiet:#5a635e;--line:#d2d6d1;--accent:#295099;--pale:color-mix(in srgb,var(--accent) 9%,white);--paper:#f8f8f5;--mono:Consolas,monospace}
@@ -73,18 +73,34 @@ svg text{font-family:var(--mono);fill:#39433d}
 a{color:var(--accent);text-underline-offset:3px}
 aside{margin-top:32px;border-top:1px solid var(--line)}
 @media(max-width:780px){header span{display:none}main{grid-template-columns:minmax(0,1fr);padding-top:18px;gap:8px}form{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}form small,form div,form button,form label:has(textarea),form label:has(input[type=range]){grid-column:1/-1}form label{min-width:0;margin-bottom:12px}td,th{padding:8px}.plot{padding:12px}.bar{grid-template-columns:90px 1fr 60px;font-size:13px}}
-.help{margin:4px 0 15px;border:0}.help summary{padding:0;color:var(--accent)}.help[open]{border-left:3px solid var(--accent);padding:4px 18px}.help p{max-width:75ch}</style>
-<header><div><b><svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 6H11V20H3ZM17 6H25V20H17ZM11 13H17" stroke="var(--accent)" fill="none" stroke-width="2.6"/></svg>SchemaBridge</b><span>Schema alignment</span><button id="reset" type="button">Reset</button></div></header>
-<main><form><label>Minimum score<output></output><input name="threshold" type="range" min="0" max="100" value="60" data-unit="%" data-values=""><span class="ticks"><span>0%</span><span>100%</span></span></label><label>Source CSV<textarea spellcheck="false" name="left" required>badge,plant,lot
+.help{margin:4px 0 15px;border:0}.help summary{padding:0;color:var(--accent)}.help[open]{border-left:3px solid var(--accent);padding:4px 18px}.help p{max-width:75ch}
+:root{--paper:#f3f5f9;--accent:#2258a4;--ink:#1b2f48;--line:#c8d3e2}
+header{background:#17365d;border:0;color:white}header path{stroke:#b6d4ff}header span{color:#edf4ff;border-color:#6282a8}header button{background:transparent;border-color:#819bc0;color:white}
+header button:hover{background:#265184}
+main{grid-template-columns:minmax(330px,36%) minmax(0,1fr);gap:18px 34px;padding-top:25px}
+.lead{grid-column:1/-1}h1{font-size:29px}#intro{margin-bottom:4px}
+form label{font:600 15px 'Segoe UI'}form textarea{padding:6px 12px;font:14px/28px var(--mono);white-space:pre;background:repeating-linear-gradient(white 0 27px,#e1e8f3 27px 28px);background-origin:content-box;border:1px solid #b8c6db;height:150px}
+form label:has(input){padding:14px 16px 9px;background:#e5edf9;border-left:3px solid #295eaf}
+article>.line{background:#fff;border:1px solid var(--line);border-bottom:0;padding:12px 18px}
+.big{font-size:20px}
+.wires{background:white;border:1px solid var(--line);border-top:1px dotted #c5d2e2;padding:4px 14px;overflow:auto;max-height:330px}
+.wires svg{min-width:460px;font-size:15px}.wires svg text{fill:#1e3b60}
+.wires path:hover{stroke-width:5;stroke:#15488e}
+table{background:#fff}th,td{border:1px solid var(--line)}th{background:#e6edf7}
+@media(max-width:780px){main{grid-template-columns:minmax(0,1fr)}form{display:block}form textarea{height:130px}.wires svg{min-width:350px}}
+
+</style>
+<header><div><b><svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 6H11V20H3ZM17 6H25V20H17ZM11 13H17" stroke="var(--accent)" fill="none" stroke-width="2.6"/></svg>SchemaBridge</b><span>Column mapper</span><button id="reset" type="button">Reset</button></div></header>
+<main><div class="lead"><h1>Which columns mean the same thing?</h1><p id="intro">Compare two spreadsheets. Even if the names differ, the values can give away which columns belong together.</p><details class="help"><summary>First time? Try this example</summary><p>Find badge and code in the grid. Both contain X12, X14 and X20. Slide Minimum score from 60% to 70%. The program will leave weak matches for a person to review.</p><p>A darker box means stronger evidence. An outline marks a chosen link. Each column can be used once. The gap measures how far apart the two best scores are. A small gap means there is a close alternative.</p></details></div><form><label>Minimum score<output></output><input name="threshold" type="range" min="0" max="100" value="60" data-unit="%" data-values=""><span class="ticks"><span>0%</span><span>100%</span></span></label><label>A &nbsp; Source CSV<textarea spellcheck="false" name="left" required>badge,plant,lot
 X12,east,115
 X14,west,126
 X20,north,132</textarea></label>
-<label>Target CSV<textarea spellcheck="false" name="right" required>location,code,batch,unit
+<label>B &nbsp; Target CSV<textarea spellcheck="false" name="right" required>location,code,batch,unit
 north,X20,132,kg
 east,X12,115,kg
 west,X14,126,kg</textarea></label>
 <small>Paste two CSVs with unique headers. Updates run locally.</small></form>
-<section><h1>Which columns mean the same thing?</h1><p id="intro">Compare two spreadsheets. Even if the names differ, the values can give away which columns belong together.</p><details class="help"><summary>First time? Try this example</summary><p>Find badge and code in the grid. Both contain X12, X14 and X20. Slide Minimum score from 60% to 70%. The program will leave weak matches for a person to review.</p><p>A darker box means stronger evidence. An outline marks a chosen link. Each column can be used once. The gap measures how far apart the two best scores are. A small gap means there is a close alternative.</p></details><div id="status" role="status"></div>
+<section><div id="status" role="status"></div>
 
 <article></article><aside id="benchmark" hidden></aside></section></main>
 <script>
@@ -250,15 +266,29 @@ function gap(v) {
   return (diff < .10 ? "Review · " : "") + pct(diff)
 }
 
+function links(r){
+ const height=22+Math.max(r.rows.length,r.targets.length)*38
+ const y=i=>28+38*i
+ const text=(x,i,label)=>'<text x="'+x+'" y="'+(y(i)+5)+'"><title>'+esc(label)+'</title>'+esc(label.length>17?label.slice(0,15)+"…":label)+'</text>'
+ const paths=r.rows.map(([h,g,...v],i)=>{
+  const j=r.targets.indexOf(g)
+  if(j<0)return '<text x="184" y="'+(y(i)+4)+'" fill="#865e1d">review</text>'
+  return '<path stroke="#2c66bd" stroke-width="2" fill="none" d="M165 '+y(i)+' C300 '+y(i)+' 300 '+y(j)+' 435 '+y(j)+'"><title>'+esc(h)+' → '+esc(g)+' · '+pct(v[j])+'</title></path>'
+ })
+ return '<div class="wires"><svg width="100%" viewBox="0 0 604 '+height+'" role="img" aria-label="Source to target links">'+paths.join("")+
+ r.rows.map(([h,g],i)=>text(3,i,h)+'<circle cx="165" cy="'+y(i)+'" r="5" fill="'+(g===null?'#c28119':'#265cb0')+'"/>').join("")+
+ r.targets.map((g,j)=>text(453,j,g)+'<circle cx="435" cy="'+y(j)+'" r="5" fill="'+(r.rows.some(row=>row[1]===g)?'#265cb0':'#c3cedd')+'"/>').join("")+
+ '</svg></div>'
+}
 function render(r, a) {
   const count = r.rows.filter(v => v[1] !== null).length
   const matrix = r.rows.map(([h, g, ...v]) => '<tr><td>' + esc(h) + '</td>' + v.map((x, i) =>
       '<td style="background:rgba(41,80,153,' + (Math.max(0, x) * .22) + ');' + (r.targets[i] === g ?
         'box-shadow:inset 0 0 0 2px #295099;font-weight:bold;' : '') + '">' + (x < 0 ? 'Empty' : pct(x)) + '</td>')
     .join("") + '</tr>').join("")
-  return '<div class="line"><h3>Candidate scores</h3><span class="big">' + count + ' of ' + r.rows.length +
+  return '<div class="line"><h3>Column links</h3><span class="big">' + count + ' of ' + r.rows.length +
     ' linked</span></div>' +
-    '<div class="scroll"><table><thead><tr><th>Source</th>' + r.targets.map(g => '<th>' + esc(g) + '</th>').join("") +
+    links(r)+'<h2>Candidate scores</h2><div class="scroll"><table><thead><tr><th>Source</th>' + r.targets.map(g => '<th>' + esc(g) + '</th>').join("") +
     '</tr></thead><tbody>' + matrix +
     '</tbody></table></div><small>Outline = assigned. Darker cells have higher scores. Scores are uncalibrated.</small>' +
     '<h2>Proposed links</h2>' + table(["Source", "Target", "Assigned score", "Top-two gap"], r.rows.map(([h, g, ...
