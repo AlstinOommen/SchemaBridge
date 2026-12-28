@@ -1,6 +1,7 @@
 import csv
 from difflib import SequenceMatcher
 from io import StringIO
+
 import numpy as np
 from scipy.optimize import linear_sum_assignment
 from sklearn.linear_model import LogisticRegression
@@ -106,10 +107,10 @@ def match(a, b, threshold: float, lexical=False):
 def run(left: str, right: str, threshold: int = 60):
     a, b = parse(left), parse(right)
     links, scores = match(a, b, threshold / 100)
-    return dict(
-        targets=list(b),
-        rows=[[h, links[h], *scores[i].round(3).tolist()] for i, h in enumerate(a)],
-    )
+    return {
+        "targets": list(b),
+        "rows": [[h, links[h], *scores[i].round(3).tolist()] for i, h in enumerate(a)],
+    }
 
 
 def evaluate():
@@ -118,21 +119,28 @@ def evaluate():
         ("names", 0, True),
         ("learned", 0, False),
         ("review", 0.60, False),
+        ("ambiguous", 0, False),
+        ("ambiguous_review", 0.60, False),
     ]:
         count = ok = exact = 0
         examples = []
         for seed in range(100, 140):
             a, b, truth = fixture(seed, 3 + seed % 2)
+            if key.startswith("ambiguous"):
+                # A distractor copies the source code distribution exactly.
+                b["extra"] = list(reversed(a[list(a)[1]]))
+                if seed % 2:
+                    b = dict(reversed(b.items()))
             links, _ = match(a, b, t, lex)
             count += sum(v is not None for v in links.values())
             ok += sum(v == truth[h] for h, v in links.items())
             exact += links == truth
             examples.append([seed, links, truth])
-        report[key] = dict(
-            precision=ok / max(count, 1),
-            recall=ok / 200,
-            exact=exact / 40,
-            review=200 - count,
-            raw=examples,
-        )
+        report[key] = {
+            "precision": ok / max(count, 1),
+            "recall": ok / 200,
+            "exact": exact / 40,
+            "review": 200 - count,
+            "raw": examples,
+        }
     return report

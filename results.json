@@ -2062,5 +2062,1381 @@
         }
       ]
     ]
+  },
+  "ambiguous": {
+    "precision": 0.815,
+    "recall": 0.815,
+    "exact": 0.075,
+    "review": 0,
+    "raw": [
+      [
+        100,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        101,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        102,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        103,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        104,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        105,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        106,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        107,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        108,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        109,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        110,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        111,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        112,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        113,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        114,
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        115,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        116,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        117,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        118,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        119,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        120,
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        121,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        122,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        123,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        124,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        125,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        126,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        127,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        128,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        129,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        130,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        131,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        132,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        133,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        134,
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        135,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        136,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        137,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        138,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        139,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ]
+    ]
+  },
+  "ambiguous_review": {
+    "precision": 0.7196969696969697,
+    "recall": 0.475,
+    "exact": 0.025,
+    "review": 68,
+    "raw": [
+      [
+        100,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        101,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        102,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        103,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        104,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": null,
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        105,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        106,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        107,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        108,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        109,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        110,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        111,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        112,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        113,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        114,
+        {
+          "engine": null,
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        115,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        116,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        117,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        118,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        119,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        120,
+        {
+          "engine": null,
+          "serial": "code",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        121,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        122,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        123,
+        {
+          "course": "label",
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        124,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        125,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        126,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        127,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        128,
+        {
+          "engine": "label",
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        129,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        130,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        131,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        132,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        133,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        134,
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        135,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        136,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        137,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ],
+      [
+        138,
+        {
+          "engine": null,
+          "serial": "extra",
+          "plant": "location",
+          "rpm": null,
+          "class": "category"
+        },
+        {
+          "engine": "label",
+          "serial": "code",
+          "plant": "location",
+          "rpm": "amount",
+          "class": "category"
+        }
+      ],
+      [
+        139,
+        {
+          "course": null,
+          "module": "extra",
+          "room": "location",
+          "hours": null,
+          "level": "category"
+        },
+        {
+          "course": "label",
+          "module": "code",
+          "room": "location",
+          "hours": "amount",
+          "level": "category"
+        }
+      ]
+    ]
   }
 }

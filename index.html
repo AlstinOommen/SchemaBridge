@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SchemaBridge · Schema alignment</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#172b32;--accent:#35569b;--line:#d6dddd}
+body{margin:0;background:#f6f7f5;color:var(--ink);font:15px/1.55 "Segoe UI",sans-serif}
+header{background:#142c33;color:white;border-bottom:4px solid var(--accent)}
+header div,main{width:min(1160px,94%);margin:auto}
+header div{display:flex;align-items:center;gap:22px;padding:17px 0}
+strong{font-size:22px;letter-spacing:-.6px}
+header span{color:#bcd2d4;font:13px Consolas,monospace}
+main{padding:30px 0;display:grid;grid-template-columns:260px minmax(0,1fr);gap:36px}
+form{align-self:start;border-top:3px solid var(--accent);padding:17px;background:white}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:14px}
+input,select,textarea,button{display:block;width:100%;padding:9px;background:white;color:var(--ink);font:15px Consolas,monospace;border:1px solid #91a5a9;border-radius:3px;margin-top:5px}
+textarea{height:136px;white-space:pre;font-size:13px}
+button{cursor:pointer;color:white;background:var(--accent);border:0;font:600 15px "Segoe UI";padding:12px}
+button:hover{filter:brightness(.86)}
+button:disabled{opacity:.55}
+h1,h2{font-weight:600;line-height:1.2;letter-spacing:-.6px}
+h1{font-size:clamp(25px,3vw,36px);margin:0 0 9px}
+h2{margin:26px 0 12px;font-size:20px}
+p{margin:7px 0 18px;color:#465f65;max-width:78ch}
+small{display:block;color:#50666b;margin-top:14px}
+.scroll{overflow:auto;max-height:370px;border-bottom:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;background:white}
+td,th{padding:10px 13px;border-top:1px solid var(--line);font:14px Consolas,monospace}
+th{position:sticky;top:0;background:#e5ebea;font:600 13px "Segoe UI";z-index:1}
+tr:hover td{background:#f2f7f6}
+.bar{display:grid;grid-template-columns:105px 1fr 72px;align-items:center;margin:9px 0;gap:12px;font:14px Consolas,monospace}
+.bar div{background:#dce5e3;height:14px}
+i{display:block;height:100%;background:var(--accent)}
+.bar b{text-align:right}
+.summary{border-left:3px solid var(--accent);padding:10px 15px;background:white;margin:18px 0}
+#status{color:#983515;white-space:pre-wrap}
+@media(max-width:740px){main{grid-template-columns:minmax(0,1fr);gap:20px}header span{font-size:11px}td,th{padding:8px}.bar{gap:5px}}
+</style>
+<header><div><strong>SchemaBridge</strong><span>Schema alignment</span></div></header>
+<main><form><label>Source CSV<textarea spellcheck="false" name="left" required>badge,plant,lot
+X12,east,115
+X14,west,126
+X20,north,132</textarea></label>
+<label>Target CSV<textarea spellcheck="false" name="right" required>location,code,batch,unit
+north,X20,132,kg
+east,X12,115,kg
+west,X14,126,kg</textarea></label>
+<label>Minimum score (%)<input name="threshold" type="number" value="60" min="0" max="100" required></label><button>Match columns</button><small>CSV stays on localhost. Use 2–500 rows per table and at most 16 unique columns. Scores are uncalibrated.</small></form>
+<section><h1>Which columns belong together?</h1><p>Paste two small CSV tables. The learner scores pairs, then a global assignment enforces one-to-one links. Check units and meanings before accepting any mapping.</p><div id="status" role="alert"></div><article aria-live="polite"></article></section></main>
+<script>
+const form=document.querySelector("form"),out=document.querySelector("article"),msg=document.querySelector("#status")
+const esc=v=>String(v).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+const pct=v=>(v*100).toFixed(2)+"%"
+function table(head,rows){
+ if(!rows.length)return "<p>No matching records.</p>"
+ const row=(a,t)=>"<tr>"+a.map(v=>"<"+t+">"+esc(v)+"</"+t+">").join("")+"</tr>"
+ return '<div class="scroll"><table><thead>'+row(head,"th")+'</thead><tbody>'+rows.map(a=>row(a,"td")).join("")+"</tbody></table></div>"
+}
+function render(r,a){
+return '<h2>Proposed links</h2>'+table(["Source","Target","Assigned score"],r.rows.map(([h,g,...v])=>[h,g??"Review",g===null?"—":pct(v[r.targets.indexOf(g)])]))+
+'<h2>All candidate scores</h2><p>Close alternatives deserve review even when one clears the threshold.</p>'+table(["Source",...r.targets],r.rows.map(([h,g,...v])=>[h,...v.map(x=>x<0?"Empty":pct(x))]))
+}
+async function update(event){
+ event?.preventDefault()
+ const a={}
+ for(const el of form.elements)if(el.name)a[el.name]=el.type==="number"||el.dataset.int?Number(el.value):el.value
+ const button=form.querySelector("button")
+ button.disabled=true
+ msg.textContent="Running…"
+ out.replaceChildren()
+ try{
+  const response=await fetch("/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(a)})
+  const result=await response.json()
+  if(!response.ok)throw Error(result.error||"Request rejected")
+  out.innerHTML=render(result,a)
+  msg.textContent=""
+ }catch(error){msg.textContent=error.message}
+ finally{button.disabled=false}
+}
+form.onsubmit=update
+form.oninput=()=>{out.replaceChildren();msg.textContent="Run again to apply changes."}
+update()
+</script></html>
