@@ -12,7 +12,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe app.py --open
 ```
 
-Once dependencies are available, double-click **Launch.cmd** or run `python app.py` in the prepared environment. Visit [the local interface](http://127.0.0.1:8712/). The process fits the small models at startup. No keys, saved checkpoints or external inference services are required. Stop with Ctrl+C. If the address is in use, close the previous instance. Opening index.html directly skips the Python service.
+Once dependencies are available, double-click **Launch.cmd** or run `python app.py` in the prepared environment. Visit [the local interface](http://127.0.0.1:8712/). The process fits the small models at startup. The baseline requires no keys or external services. Stop with Ctrl+C. If the usual port is occupied, use the alternate address printed in the terminal. Opening index.html directly skips the Python service.
 
 Run the included CSV example, then increase the threshold to 100. Duplicate the target code values under another header to examine competing scores. Inputs are limited to 16 columns, 2–500 records each and a combined JSON request under 65 KB.
 

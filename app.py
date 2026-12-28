@@ -63,7 +63,14 @@ if __name__ == "__main__":
         with threadpool_limits(limits=1):
             print(json.dumps(experiment.evaluate(), indent=2, allow_nan=False))
     else:
-        with make_server("127.0.0.1", PORT, application) as server:
+        try:
+            listener = make_server("127.0.0.1", PORT, application)
+        except OSError as exc:
+            if exc.errno not in (48, 98, 10048):
+                raise
+            listener = make_server("127.0.0.1", 0, application)
+            PORT = listener.server_port
+        with listener as server:
             print(f"Open http://127.0.0.1:{PORT}", flush=True)
             if "--open" in sys.argv:
                 import webbrowser
