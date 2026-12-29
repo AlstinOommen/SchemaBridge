@@ -89,6 +89,7 @@ article>.line{background:#fff;border:1px solid var(--line);border-bottom:0;paddi
 table{background:#fff}th,td{border:1px solid var(--line)}th{background:#e6edf7}
 @media(max-width:780px){main{grid-template-columns:minmax(0,1fr)}form{display:block}form textarea{height:130px}.wires svg{min-width:350px}}
 
+.review{background:white;padding:14px 16px;border:1px solid #bccadd;margin-top:14px}.match{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;align-items:center;margin:8px 0}.match b{overflow-wrap:anywhere}.match select{margin:0;min-width:0;padding:6px}.review button,#payroll{color:white;background:#1d51a1;border:0;padding:8px 12px}.review a{display:inline-block;color:#144a94;font-weight:bold;padding-top:12px}#payroll{margin-bottom:12px;background:white;color:#16437b;border:1px solid #b2c7dd}
 </style>
 <header><div><b><svg width="28" height="26" viewBox="0 0 28 26" aria-hidden="true"><path d="M3 6H11V20H3ZM17 6H25V20H17ZM11 13H17" stroke="var(--accent)" fill="none" stroke-width="2.6"/></svg>SchemaBridge</b><span>Column mapper</span><button id="reset" type="button">Reset</button></div></header>
 <main><div class="lead"><h1>Which columns mean the same thing?</h1><p id="intro">Compare two spreadsheets. Even if the names differ, the values can give away which columns belong together.</p><details class="help"><summary>First time? Try this example</summary><p>Find badge and code in the grid. Both contain X12, X14 and X20. Slide Minimum score from 60% to 70%. The program will leave weak matches for a person to review.</p><p>A darker box means stronger evidence. An outline marks a chosen link. Each column can be used once. The gap measures how far apart the two best scores are. A small gap means there is a close alternative.</p></details></div><form><label>Minimum score<output></output><input name="threshold" type="range" min="0" max="100" value="60" data-unit="%" data-values=""><span class="ticks"><span>0%</span><span>100%</span></span></label><label>A &nbsp; Source CSV<textarea spellcheck="false" name="left" required>badge,plant,lot
@@ -99,7 +100,7 @@ X20,north,132</textarea></label>
 north,X20,132,kg
 east,X12,115,kg
 west,X14,126,kg</textarea></label>
-<small>Paste two CSVs with unique headers. Updates run locally.</small></form>
+<small>Paste two CSVs with unique headers. Updates run locally.</small><button type="button" id="payroll">Try monthly → annual pay</button></form>
 <section><div id="status" role="status"></div>
 
 <article></article><aside id="benchmark" hidden></aside></section></main>
@@ -214,6 +215,7 @@ form.onsubmit = e => {
 form.oninput = () => change()
 
 function change() {
+  out.replaceChildren()
   stop();
   sequence++;
   clearTimeout(timer)
@@ -280,6 +282,43 @@ function links(r){
  r.targets.map((g,j)=>text(453,j,g)+'<circle cx="435" cy="'+y(j)+'" r="5" fill="'+(r.rows.some(row=>row[1]===g)?'#265cb0':'#c3cedd')+'"/>').join("")+
  '</svg></div>'
 }
+$("payroll").onclick=()=>{
+  form.elements.left.value="staff,monthly,office\nA10,2500.50,West\nA11,3100,North\nA12,2850,East"
+  form.elements.right.value="employee,branch,annual\nA11,North,37200\nA10,West,30006\nA12,East,34200"
+  change()
+}
+function editor(r){
+  return '<div class="review"><h3>Review &amp; export</h3><small>Choose each destination and conversion. Unassigned fields are omitted. Changing source data or cutoff resets edits.</small>'+
+   r.rows.map(([h,g],i)=>'<div class="match"><b>'+esc(h)+'</b><select aria-label="Destination '+(i+1)+'"><option value="">Skip</option>'+
+     r.targets.map((k,j)=>'<option value="'+j+'" '+(k===g?"selected":"")+'>'+esc(k)+'</option>').join("")+
+     '</select><select aria-label="Conversion '+(i+1)+'"><option value="keep">Keep</option><option value="trim">Trim</option><option value="year">Monthly × 12</option></select></div>').join("")+
+     '<button id="preview">Validate &amp; preview</button><div role="status" id="download"></div></div>'
+}
+function choices(){
+ return Array.from(out.querySelectorAll(".match"),row=>{
+  const [field,op]=row.querySelectorAll("select")
+  return [field.value===""?null:last.targets[+field.value],op.value]
+ })
+}
+let generation=0
+out.onchange=()=>{
+ generation++
+ $("download").replaceChildren()
+ const selected=choices()
+ const rows=last.rows.map((row,i)=>[row[0],selected[i][0],...row.slice(2)])
+ out.querySelector(".wires").outerHTML=links({...last,rows})
+ out.querySelector(".big").textContent=rows.filter(r=>r[1]!==null).length+" of "+rows.length+" selected"
+}
+out.onclick=async event=>{
+ if(event.target.id!=="preview")return
+ const target=$("download"), id=++generation
+ try{
+   const r=await call("/export",{left:params.left,right:params.right,choices:choices()})
+   if(id!==generation||!target.isConnected)return
+   target.innerHTML='<p>'+r.rows+' rows in source order · first five shown at most. Omitted targets: '+esc(r.omitted.join(", ")||"none")+'</p>'+
+    table(r.preview[0],r.preview.slice(1))+'<a download="mapped.csv" href="data:text/csv;charset=utf-8,'+encodeURIComponent(r.csv)+'">Download mapped.csv</a>'
+ }catch(error){if(id===generation)target.textContent=error.message}
+}
 function render(r, a) {
   const count = r.rows.filter(v => v[1] !== null).length
   const matrix = r.rows.map(([h, g, ...v]) => '<tr><td>' + esc(h) + '</td>' + v.map((x, i) =>
@@ -288,10 +327,10 @@ function render(r, a) {
     .join("") + '</tr>').join("")
   return '<div class="line"><h3>Column links</h3><span class="big">' + count + ' of ' + r.rows.length +
     ' linked</span></div>' +
-    links(r)+'<h2>Candidate scores</h2><div class="scroll"><table><thead><tr><th>Source</th>' + r.targets.map(g => '<th>' + esc(g) + '</th>').join("") +
+    links(r)+editor(r)+'<h2>Candidate scores</h2><div class="scroll"><table><thead><tr><th>Source</th>' + r.targets.map(g => '<th>' + esc(g) + '</th>').join("") +
     '</tr></thead><tbody>' + matrix +
-    '</tbody></table></div><small>Outline = assigned. Darker cells have higher scores. Scores are uncalibrated.</small>' +
-    '<h2>Proposed links</h2>' + table(["Source", "Target", "Assigned score", "Top-two gap"], r.rows.map(([h, g, ...
+    '</tbody></table></div><small>Outline = original suggestion. Darker cells have higher scores. Scores are uncalibrated.</small>' +
+    '<h2>Original suggestions</h2>' + table(["Source", "Target", "Assigned score", "Top-two gap"], r.rows.map(([h, g, ...
       v]) => [h, g ?? "Review", g === null ? "—" : pct(v[r.targets.indexOf(g)]), gap(v)]))
 }
 sync();

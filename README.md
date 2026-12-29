@@ -1,8 +1,26 @@
 # SchemaBridge
 
-Two exports use different headers for the same information. SchemaBridge compares names, values and formats, then assigns each source column to at most one target. A reviewer can leave uncertain pairs unmatched.
+## Two exports disagree about what pay means
 
-[Run locally](#run-locally) · [Experiment](results.json) · [Tests](test_experiment.py)
+A payroll export has a monthly amount. Its destination expects annual pay. Even a correct column match would leave every amount wrong if the values were copied directly.
+
+```csv
+staff,monthly,office
+A10,2500.50,West
+```
+
+Choose **Try monthly → annual pay**. Assign staff to employee, monthly to annual and office to branch. Select **Monthly × 12** on the amount and use **Validate & preview**. The first source row becomes
+
+```csv
+employee,branch,annual
+A10,West,30006.00
+```
+
+The model proposes links. You choose the units. The downloaded CSV keeps source row order, follows target column order and excludes unassigned fields. No rows are joined across files.
+
+![Reviewed payroll mapping with annual amounts and a downloadable CSV preview](docs/demo.png)
+
+## Forty tables and one misleading identifier
 
 ![Exact schema matches with and without copied identifiers and a score cutoff](docs/results.png)
 
@@ -19,10 +37,6 @@ python -m venv .venv
 ```
 
 For later runs, double-click **Launch.cmd**. The app listens only on [localhost](http://127.0.0.1:8712/). The process fits the small models at startup. Stop with Ctrl+C. If the usual port is occupied, use the alternate address printed in the terminal. Opening index.html directly skips the Python service.
-
-Run the included CSV example, then increase the threshold to 100. Duplicate the target code values under another header to examine competing scores. Inputs are limited to 16 columns, 2–500 records each and a combined JSON request under 65 KB.
-
-![Three proposed links from badge, plant and lot to code, location and batch](docs/demo.png)
 
 ## Method
 
@@ -56,10 +70,12 @@ To reproduce the saved [results](results.json), run the following commands in th
 .\.venv\Scripts\python.exe -X utf8 app.py evaluate | Set-Content -Encoding utf8 rerun.json
 ```
 
-[experiment.py](experiment.py) contains the training, inference and evaluation paths. [app.py](app.py) serves [index.html](index.html) and accepts local JSON requests to `/run`. The [tests](test_experiment.py) exercise the domain logic. NumPy handles numerical arrays, scikit-learn fits the estimators, SciPy provides numerical routines and threadpoolctl bounds numerical concurrency. Joblib is pinned for scikit-learn.
+POST /export calls project in [experiment.py](experiment.py). The server validates the chosen one-to-one links and uses decimal arithmetic for nonnegative monthly amounts with at most two decimal places. It rejects malformed amounts, duplicate destinations and common formula prefixes. It cannot verify that the pay period is correct. [test_workflow.py](test_workflow.py) exercises quoting, omission and rejections.
+
+[app.py](app.py) serves the [interface](index.html). NumPy and SciPy support the numerical work. Scikit-learn supplies the estimators, Joblib is a pinned dependency and threadpoolctl limits CPU threads.
 
 To rebuild the [figure](docs/plot.py) from the saved results, run `.\.venv\Scripts\python.exe -m pip install matplotlib==3.8.4` followed by `.\.venv\Scripts\python.exe docs/plot.py`.
 
-## Limitations
+## Where review still matters
 
-The generator cannot represent the diversity of real exports. Units, composite keys, transformations and many-to-one links require separate validation. No upload history or automated migration is implemented.
+The generator cannot represent the diversity of real exports. The only conversions are trimming and annualizing a monthly amount. Composite keys and many-to-one mappings need separate handling. No upload history or automated migration is implemented.

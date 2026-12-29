@@ -1,4 +1,6 @@
 import csv
+import re
+from decimal import Decimal
 from difflib import SequenceMatcher
 from io import StringIO
 
@@ -144,3 +146,64 @@ def evaluate():
             "raw": examples,
         }
     return report
+
+
+def project(left: str, right: str, choices: list):
+    """Project source rows into a reviewed subset of the target schema."""
+    source = list(parse(left))
+    targets = list(parse(right))
+    if len(choices) != len(source):
+        raise ValueError("Review each source column")
+    mapping = {}
+    for index, choice in enumerate(choices):
+        if not isinstance(choice, list) or len(choice) != 2:
+            raise ValueError("Expected target and transformation")
+        target, op = choice
+        if target is None:
+            continue
+        if (
+            not isinstance(target, str)
+            or target not in targets
+            or op not in ("keep", "trim", "year")
+        ):
+            raise ValueError("Invalid target or transformation")
+        if target in mapping:
+            raise ValueError("A target can only be assigned once")
+        mapping[target] = (index, op)
+    if not mapping:
+        raise ValueError("Assign at least one column")
+    headers = [h for h in targets if h in mapping]
+    rows = [headers]
+    for line, row in enumerate(list(csv.reader(StringIO(left), strict=True))[1:], 2):
+        converted = []
+        for target in headers:
+            j, op = mapping[target]
+            value = row[j] if op == "keep" else row[j].strip()
+            if op == "year":
+                if not re.fullmatch(r"\d{1,12}(?:\.\d{1,2})?", value, re.ASCII):
+                    raise ValueError(
+                        f"Row {line} needs a nonnegative monthly amount with up to two decimals"
+                    )
+                value = format(Decimal(value) * 12, ".2f")
+            converted.append(value)
+        rows.append(converted)
+    # Block spreadsheet formula prefixes rather than silently modifying source data.
+    for row in rows:
+        for cell in row:
+            first = cell.lstrip(" \t\r\n\ufeff\v\f")
+            if (
+                "\x00" in cell
+                or first.startswith(("=", "+", "@", "-"))
+                and not re.fullmatch(r"-\d+(?:\.\d+)?", first, re.ASCII)
+            ):
+                raise ValueError(
+                    "Remove formula-like values or headers before exporting"
+                )
+    buf = StringIO(newline="")
+    csv.writer(buf).writerows(rows)
+    return {
+        "preview": rows[:6],
+        "csv": buf.getvalue(),
+        "rows": len(rows) - 1,
+        "omitted": [h for h in targets if h not in mapping],
+    }

@@ -35,22 +35,23 @@ def application(env, start):
         return respond("403 Forbidden", b"{}")
     if env["PATH_INFO"] == "/" and env["REQUEST_METHOD"] == "GET":
         return respond("200 OK", (ROOT / "index.html").read_bytes(), "text/html")
-    if env["PATH_INFO"] != "/run" or env["REQUEST_METHOD"] != "POST":
+    if env["PATH_INFO"] not in ("/run", "/export") or env["REQUEST_METHOD"] != "POST":
         return respond("404 Not Found", b"{}")
     try:
         n = int(env.get("CONTENT_LENGTH") or 0)
         if not 0 < n <= 65000 or env.get("CONTENT_TYPE") != "application/json":
             raise ValueError("Send JSON under 65 KB")
         args = json.loads(env["wsgi.input"].read(n))
-        params = signature(experiment.run).parameters
+        action = experiment.project if env["PATH_INFO"] == "/export" else experiment.run
+        params = signature(action).parameters
         if not isinstance(args, dict) or any(
             k not in params or type(v) is not params[k].annotation
             for k, v in args.items()
         ):
             raise ValueError("Unexpected parameter or type")
-        signature(experiment.run).bind(**args)
+        signature(action).bind(**args)
         with threadpool_limits(limits=1):
-            result = experiment.run(**args)
+            result = action(**args)
         return respond("200 OK", json.dumps(result, allow_nan=False).encode())
     except (ValueError, TypeError, csv.Error, RecursionError) as exc:
         return respond(
